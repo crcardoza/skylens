@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -16,9 +16,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save playwright-core@1.60.0
-      - run: npx playwright-core install --with-deps chromium
       - run: |
           javac --release 21 -encoding UTF-8 Labs.java
           java Labs 8090 &
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8090/ >/dev/null
-          node test.cjs
+          CHROME="$(command -v google-chrome)" node test.cjs
