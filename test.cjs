@@ -21,11 +21,33 @@ const { chromium } = require("playwright-core");
     );
     assert.equal(response.status(), 200);
     assert.equal(await page.title(), "SkyLens");
+    await page.route("https://api.open-meteo.com/**", (r) =>
+      r.fulfill({
+        json: {
+          current: {
+            temperature_2m: 18,
+            weather_code: 61,
+            wind_speed_10m: 12,
+            relative_humidity_2m: 80,
+            is_day: 1,
+            time: "2026-06-01T09:15",
+          },
+          hourly: {
+            time: ["2026-06-01T09:00", "2026-06-01T10:00"],
+            temperature_2m: [18, 19],
+            precipitation_probability: [80, 50],
+            weather_code: [61, 3],
+          },
+        },
+      }),
+    );
     await page.selectOption("#city", "1");
     await page
       .locator("#forecast h2")
       .filter({ hasText: "Asheville" })
       .waitFor();
+    await has("Humidity");
+    await has("80%");
     await click("°C");
     await page.locator("#forecast").getByText(/°C/).first().waitFor();
     await click("Español");

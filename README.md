@@ -6,7 +6,7 @@ Compare hourly forecasts across North Carolina.
 
 ## Try it
 
-Choose a North Carolina city, change units and refresh the next twelve hours.
+Compare eight North Carolina cities starting with Cary. Check current temperature, humidity, wind and the peak hourly chance of rain. The landscape follows local daylight and weather. Switching °C / °F updates the wind units too.
 
 Responsive web app. Requests [Open-Meteo](https://open-meteo.com/) directly. Requires connectivity, uses fixed city coordinates and Eastern time.
 
