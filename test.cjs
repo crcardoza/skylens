@@ -41,12 +41,16 @@ const { chromium } = require("playwright-core");
         },
       }),
     );
-    await page.selectOption("#city", "1");
+    const cityControl = await page.locator("#city").elementHandle();
+    await page.locator("#city").click();
+    await page.getByRole("listbox").getByRole("option", {name:"Asheville"}).click();
+    assert.equal(await page.inputValue("#city"), "1");
     await page
       .locator("#forecast h2")
       .filter({ hasText: "Asheville" })
       .waitFor();
     await has("Humidity");
+    assert.ok(await cityControl.evaluate(e => e.isConnected), "City control must survive refresh");
     await has("80%");
     await click("°C");
     await page.locator("#forecast").getByText(/°C/).first().waitFor();
